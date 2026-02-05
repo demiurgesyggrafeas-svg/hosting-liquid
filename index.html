@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaHost — Reliable Cloud Hosting</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.18);
+      --glass-border: rgba(255, 255, 255, 0.35);
+      --text-main: #0f172a;
+      --accent: #2563eb;
+      --blur: 22px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --glass-bg: rgba(15, 23, 42, 0.55);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --text-main: #f8fafc;
+        --accent: #60a5fa;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text-main);
+      background: radial-gradient(circle at 15% 20%, #60a5fa, transparent 40%),
+                  radial-gradient(circle at 85% 30%, #a78bfa, transparent 45%),
+                  radial-gradient(circle at 50% 85%, #22d3ee, transparent 40%),
+                  #0b1220;
+      background-attachment: fixed;
+    }
+
+    .liquid-layer {
+      position: fixed;
+      inset: -50%;
+      background: conic-gradient(from 0deg, #2563eb, #22d3ee, #a78bfa, #2563eb);
+      animation: swirl 20s linear infinite;
+      filter: blur(140px) saturate(150%);
+      opacity: 0.55;
+      z-index: -1;
+    }
+
+    @keyframes swirl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+      border-radius: 22px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    /* NAVBAR */
+    nav {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 500;
+      color: inherit;
+      opacity: 0.85;
+    }
+
+    nav a:hover { opacity: 1; }
+
+    /* HERO */
+    header {
+      max-width: 1200px;
+      margin: 4rem auto 6rem;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 1.5rem auto 2.5rem;
+      font-size: 1.15rem;
+      opacity: 0.9;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 0.9rem 1.6rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), #22d3ee);
+      color: white;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.6);
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="liquid-layer"></div>
+
+  <nav class="glass">
+    <strong>NovaHost</strong>
+    <ul>
+      <li><a href="#">Hosting</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Support</a></li>
+      <li><a href="#">Login</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="glass" style="padding: 3rem 2rem;">
+      <h1>Fast. Secure. Reliable Hosting.</h1>
+      <p>High-performance web hosting for businesses, developers, and creators — backed by 24/7 support and modern cloud infrastructure.</p>
+      <a href="#" class="cta">View Plans</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Why Choose NovaHost</h2>
+    <div class="grid">
+      <div class="glass card">
+        <h3>99.9% Uptime</h3>
+        <p>Redundant infrastructure ensures your website stays online, always.</p>
+      </div>
+      <div class="glass card">
+        <h3>Blazing Fast</h3>
+        <p>SSD storage, global CDN, and optimized servers for speed.</p>
+      </div>
+      <div class="glass card">
+        <h3>Secure Hosting</h3>
+        <p>Free SSL, DDoS protection, and daily backups included.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Simple Pricing</h2>
+    <div class="grid">
+      <div class="glass card">
+        <h3>Starter</h3>
+        <div class="price">₹199/mo</div>
+        <p>Perfect for personal websites and portfolios.</p>
+      </div>
+      <div class="glass card">
+        <h3>Business</h3>
+        <div class="price">₹499/mo</div>
+        <p>Ideal for growing businesses and online stores.</p>
+      </div>
+      <div class="glass card">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <p>Scalable solutions for high-traffic applications.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 NovaHost. Reliable cloud hosting built with modern design.
+  </footer>
+
+</body>
+</html>
